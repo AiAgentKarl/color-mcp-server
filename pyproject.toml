@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "color-mcp-server"
+version = "0.1.0"
+description = "MCP Server for Color & Design Tools - Palettes, Contrast (WCAG), Conversion, Color Schemes, Color Blindness Simulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "AiAgentKarl", email = "coach1916@gmail.com" }]
+keywords = ["mcp", "color", "design", "palette", "wcag", "contrast", "css", "agent", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/AiAgentKarl/color-mcp-server"
+Issues = "https://github.com/AiAgentKarl/color-mcp-server/issues"
+
+[project.scripts]
+color-mcp-server = "color_mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/color_mcp_server"]
